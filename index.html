@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Eisha ♥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="floating-hearts" aria-hidden="true"></div>
+  <div class="floating-balloons" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="glass-card header-card">
+      <h1 class="main-title">♥ These Are For You ♥</h1>
+      <p class="subtitle">Click to open!</p>
+      <div class="interactive-boxes">
+        <div class="glass-box" data-target="letter">
+          <span class="icon">✉</span>
+          <span class="box-label">Letter</span>
+        </div>
+        <div class="glass-box" data-target="gallery">
+          <span class="icon">📷</span>
+          <span class="box-label">Photos</span>
+        </div>
+        <div class="glass-box" data-target="message">
+          <span class="icon">🎵</span>
+          <span class="box-label">Message</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="greeting-section glass-card">
+      <h2 class="birthday-title">Happy Birthday <span class="name">Eisha</span></h2>
+      <p class="hint">Click the cake for a little surprise ♥</p>
+      <div class="cake-container" id="cake">
+        <div class="cake">
+          <div class="cake-tier cake-top"></div>
+          <div class="cake-tier cake-bottom"></div>
+          <div class="candles">
+            <div class="candle" style="--color: #ff9a9e"></div>
+            <div class="candle" style="--color: #a8edea"></div>
+            <div class="candle" style="--color: #ffecd2"></div>
+            <div class="candle" style="--color: #ff9a9e"></div>
+            <div class="candle" style="--color: #a8edea"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-screen overlay for Letter -->
+    <div class="fullscreen-overlay" id="letter-overlay">
+      <div class="glass-panel panel-letter">
+        <div class="panel-header">
+          <div class="balloons-decoration">
+            <span class="balloon">🎈</span>
+            <span class="balloon">🎈</span>
+            <span class="balloon">🎈</span>
+            <span class="heart-icon">♥</span>
+          </div>
+        </div>
+        <div class="letter-content">
+          <h3 class="letter-title">Happy Birthday <span class="munchkin">Cute Little Munchkin</span>!</h3>
+          <div class="letter-body">
+            <p class="italic-text">Words will never be enough to express how blessed I am to have a caring and loving friend like you in my life.</p>
+            <p class="italic-text">I bless the day our paths crossed, and I will always be grateful every day for the gift of a lovely friend like you in my life. I love you more than you know.</p>
+            <p class="italic-text">No matter how many friends I have you're still my favorite one.</p>
+            <p class="italic-text">Distance, time, and change can never break what we have. Happy birthday to my forever friend.</p>
+            <p class="italic-text">You're not just the one who laughs with me during the good times, you're the one who holds my hand when things get tough. You know everything about me - my flaws, my dreams - and you still stick around. You never judge and always make me feel loved and understood. You're not just my best friend, you're a piece of my heart, reminding me I'm never alone.</p>
+            <p class="italic-text">I just wanted to take a moment to remind you how much you mean to me. You have been an essential part of my life, and I am grateful for our friendship. You have always been there for me through all the ups and downs, and I will always cherish you for that. You have supported, listened to me, and offered your guidance and love at every turn. I don't know where I would be without you by my side. I hope you know how much I value our friendship and appreciate everything you do for me.</p>
+            <p class="italic-text signature">Thank you for being such a wonderful best friend. ♥</p>
+          </div>
+        </div>
+        <button class="close-panel" data-close="letter" aria-label="Close">✕</button>
+      </div>
+    </div>
+
+    <!-- Full-screen overlay for Gallery -->
+    <div class="fullscreen-overlay" id="gallery-overlay">
+      <div class="glass-panel panel-gallery">
+        <h3 class="panel-title">Our Memories ♥</h3>
+        <div class="photo-grid">
+          <div class="photo-frame"><img src="images/photo1.jpeg" alt="Memory 1" onerror="handleImageError(this, 'photo1')"><span class="placeholder">Add photo1.jpeg</span></div>
+          <div class="photo-frame"><img src="images/photo2.jpeg" alt="Memory 2" onerror="handleImageError(this, 'photo2')"><span class="placeholder">Add photo2.jpeg</span></div>
+          <div class="photo-frame"><img src="images/photo3.jpeg" alt="Memory 3" onerror="handleImageError(this, 'photo3')"><span class="placeholder">Add photo3.jpeg</span></div>
+          <div class="photo-frame large"><img src="images/photo4.jpeg" alt="Memory 4" onerror="handleImageError(this, 'photo4')"><span class="placeholder">Add photo4.jpeg</span></div>
+          <div class="photo-frame"><img src="images/photo5.jpeg" alt="Memory 5" onerror="handleImageError(this, 'photo5')"><span class="placeholder">Add photo5.jpeg</span></div>
+          <div class="photo-frame"><img src="images/photo6.jpeg" alt="Memory 6" onerror="handleImageError(this, 'photo6')"><span class="placeholder">Add photo6.jpeg</span></div>
+        </div>
+        <button class="close-panel" data-close="gallery" aria-label="Close">✕</button>
+      </div>
+    </div>
+
+    <!-- Full-screen overlay for Message -->
+    <div class="fullscreen-overlay" id="message-overlay">
+      <div class="glass-panel panel-message">
+        <h3 class="panel-title">A Little Message ♥</h3>
+        <div class="message-content">
+          <p class="italic-text">You're the best friend anyone could ask for. Here's to many more birthdays, adventures, and memories together! ♥</p>
+        </div>
+        <button class="close-panel" data-close="message" aria-label="Close">✕</button>
+      </div>
+    </div>
+
+    <!-- Birthday Song Button -->
+    <button class="birthday-song-btn glass-card" id="birthdaySongBtn">
+      <span class="btn-icon">🎂</span>
+      <span class="btn-text">Play Happy Birthday Song ♥</span>
+    </button>
+
+    <!-- Birthday Celebration Overlay -->
+    <div class="birthday-celebration" id="birthdayCelebration">
+      <div class="celebration-content">
+        <h2 class="celebration-title">Happy Birthday Eisha</h2>
+        <div class="party-poppers">🎉</div>
+      </div>
+    </div>
+  </main>
+
+  <div class="confetti-overlay" id="confetti" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,617 @@
+/* ===== Variables & Base ===== */
+:root {
+  --lavender: #e8d5f2;
+  --lavender-dark: #d4b8e8;
+  --purple: #9b6b9e;
+  --purple-deep: #7c4d7f;
+  --pink: #f8b4d9;
+  --pink-soft: #fce4ec;
+  --white-glass: rgba(255, 255, 255, 0.65);
+  --white-glass-strong: rgba(255, 255, 255, 0.85);
+  --border-glass: rgba(255, 255, 255, 0.5);
+  --shadow-soft: 0 8px 32px rgba(155, 107, 158, 0.2);
+  --shadow-glow: 0 0 40px rgba(248, 180, 217, 0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5e6ff 0%, #ffe6f0 35%, #e8d5f2 70%, #fce4ec 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  overflow-x: hidden;
+  color: var(--purple-deep);
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ===== Floating Hearts & Balloons ===== */
+.floating-hearts::before,
+.floating-hearts::after {
+  content: '♥';
+  position: fixed;
+  font-size: 1.5rem;
+  color: var(--pink);
+  opacity: 0.4;
+  animation: float 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.floating-hearts::before {
+  top: 15%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.floating-hearts::after {
+  top: 25%;
+  right: 15%;
+  animation-delay: 2s;
+}
+
+.floating-balloons {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.floating-balloons::before,
+.floating-balloons::after {
+  content: '🎈';
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.35;
+  animation: floatBalloon 8s ease-in-out infinite;
+}
+
+.floating-balloons::before {
+  top: 20%;
+  right: 5%;
+  animation-delay: 0s;
+}
+
+.floating-balloons::after {
+  top: 60%;
+  left: 8%;
+  animation-delay: 3s;
+}
+
+/* Extra floating decorations */
+body::before {
+  content: '♥';
+  position: fixed;
+  bottom: 20%;
+  right: 12%;
+  font-size: 1.2rem;
+  color: var(--pink);
+  opacity: 0.35;
+  animation: float 7s ease-in-out infinite;
+  animation-delay: 1s;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '🎈';
+  position: fixed;
+  bottom: 30%;
+  right: 5%;
+  font-size: 1.8rem;
+  opacity: 0.3;
+  animation: floatBalloon 9s ease-in-out infinite;
+  animation-delay: 2s;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.4; }
+  50% { transform: translateY(-20px) rotate(10deg); opacity: 0.6; }
+}
+
+@keyframes floatBalloon {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  25% { transform: translateY(-15px) translateX(10px); }
+  75% { transform: translateY(-10px) translateX(-5px); }
+}
+
+/* ===== Container ===== */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* ===== Glass Cards ===== */
+.glass-card {
+  background: var(--white-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass);
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  padding: 2rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft), var(--shadow-glow);
+}
+
+/* ===== Header Card ===== */
+.header-card {
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+}
+
+.main-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--purple-deep);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: var(--purple);
+  margin-bottom: 1.5rem;
+  opacity: 0.9;
+}
+
+.interactive-boxes {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.glass-box {
+  background: var(--white-glass-strong);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  padding: 1.5rem 2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 100px;
+  box-shadow: 0 4px 16px rgba(155, 107, 158, 0.15);
+}
+
+.glass-box:hover {
+  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-glow);
+}
+
+.glass-box .icon {
+  font-size: 2rem;
+}
+
+.box-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--purple-deep);
+}
+
+/* ===== Greeting Section ===== */
+.greeting-section {
+  text-align: center;
+  width: 100%;
+  max-width: 500px;
+}
+
+.birthday-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--purple-deep);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.08em;
+}
+
+.birthday-title .name {
+  color: var(--purple);
+  text-shadow: 0 0 20px rgba(248, 180, 217, 0.5);
+}
+
+.hint {
+  font-size: 0.9rem;
+  color: var(--purple);
+  margin-bottom: 2.5rem;
+  opacity: 0.9;
+}
+
+/* ===== Cake ===== */
+.cake-container {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  padding-top: 1rem;
+  display: block;
+}
+
+.cake-container:hover {
+  transform: scale(1.05);
+}
+
+.cake {
+  position: relative;
+  display: inline-block;
+}
+
+.cake-tier {
+  border-radius: 8px;
+  margin: 0 auto;
+}
+
+.cake-top {
+  width: 120px;
+  height: 50px;
+  background: linear-gradient(180deg, var(--lavender-dark) 0%, var(--purple) 100%);
+  border-radius: 12px 12px 0 0;
+  margin-bottom: -5px;
+  box-shadow: 0 4px 12px rgba(124, 77, 127, 0.3);
+}
+
+.cake-bottom {
+  width: 160px;
+  height: 60px;
+  background: linear-gradient(180deg, var(--purple) 0%, var(--purple-deep) 100%);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(124, 77, 127, 0.35);
+}
+
+.candles {
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.candle {
+  width: 6px;
+  height: 30px;
+  background: linear-gradient(180deg, var(--color) 0%, color-mix(in srgb, var(--color) 70%, #333) 100%);
+  border-radius: 3px;
+  position: relative;
+}
+
+.candle::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 12px;
+  background: radial-gradient(ellipse at bottom, #ffd54f, #ff9800);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  box-shadow: 0 0 10px #ff9800;
+  animation: flicker 2s ease-in-out infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
+  50% { opacity: 0.9; transform: translateX(-50%) scale(1.05); }
+}
+
+/* ===== Full-Screen Overlay Panels ===== */
+.fullscreen-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(232, 213, 242, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+}
+
+.fullscreen-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.glass-panel {
+  background: var(--white-glass-strong);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border-glass);
+  border-radius: 24px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-soft), var(--shadow-glow), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  position: relative;
+  transform: scale(0.9);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.fullscreen-overlay.active .glass-panel {
+  transform: scale(1);
+}
+
+.close-panel {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--lavender-dark);
+  background: var(--white-glass-strong);
+  color: var(--purple-deep);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-panel:hover {
+  background: var(--pink-soft);
+  transform: rotate(-90deg);
+}
+
+/* ===== Letter Panel ===== */
+.panel-letter .balloons-decoration {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.panel-letter .heart-icon {
+  color: var(--pink);
+  font-size: 1.2rem;
+  align-self: flex-end;
+}
+
+.letter-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--purple-deep);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.letter-title .munchkin {
+  font-weight: 700;
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.letter-body {
+  font-family: 'Cormorant Garamond', serif;
+  text-align: left;
+  padding: 0 0.5rem;
+}
+
+.italic-text {
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.9;
+  color: var(--purple-deep);
+  margin-bottom: 1.25rem;
+}
+
+.italic-text:last-child {
+  margin-bottom: 0;
+}
+
+.italic-text.signature {
+  margin-top: 1.5rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ===== Gallery Panel ===== */
+.panel-title {
+  font-size: 1.2rem;
+  color: var(--purple-deep);
+  margin-bottom: 1rem;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.photo-frame {
+  aspect-ratio: 1;
+  background: var(--white-glass-strong);
+  border: 2px dashed var(--lavender-dark);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: var(--purple);
+  opacity: 0.8;
+  overflow: hidden;
+  position: relative;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-frame .placeholder {
+  display: none;
+  position: absolute;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-frame.large {
+  grid-column: span 2;
+  aspect-ratio: 2/1;
+}
+
+/* ===== Message Panel ===== */
+.message-content {
+  padding: 0.5rem 0;
+}
+
+/* ===== Birthday Song Button ===== */
+.birthday-song-btn {
+  cursor: pointer;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--purple-deep);
+}
+
+.birthday-song-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+
+.btn-icon {
+  font-size: 1.5rem;
+}
+
+/* ===== Birthday Celebration Overlay ===== */
+.birthday-celebration {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease;
+}
+
+.birthday-celebration.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.celebration-content {
+  text-align: center;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.celebration-title {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--purple-deep);
+  text-shadow: 0 0 30px rgba(248, 180, 217, 0.8);
+  animation: pulse 1s ease-in-out infinite;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.party-poppers {
+  font-size: 4rem;
+  margin: 0;
+  animation: pop 0.5s ease-out;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ===== Confetti ===== */
+.confetti-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.confetti-overlay.active {
+  opacity: 1;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .glass-panel {
+    max-width: 100%;
+    padding: 2rem 1.5rem;
+  }
+
+  .main-title {
+    font-size: 1.4rem;
+  }
+
+  .birthday-title {
+    font-size: 1.6rem;
+  }
+
+  .celebration-title {
+    font-size: 2rem;
+  }
+}
